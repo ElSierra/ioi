@@ -3,7 +3,7 @@
 A native refresh control with optional protection against duplicate refresh requests.
 
 ```sh
-bun add @ioi/liquid-refresh
+bun add ./ioi-liquid-refresh-0.1.0.tgz
 ```
 
 ```tsx

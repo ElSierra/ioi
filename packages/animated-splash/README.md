@@ -3,7 +3,7 @@
 A Lottie overlay that waits for the app and intro animation to finish.
 
 ```sh
-bun add @ioi/animated-splash
+bun add ./ioi-animated-splash-0.1.0.tgz
 bunx expo install lottie-react-native --bun
 ```
 

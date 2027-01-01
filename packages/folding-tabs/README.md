@@ -3,7 +3,7 @@
 A controlled tab selection with a folding pill and an accessible expand button.
 
 ```sh
-bun add @ioi/folding-tabs
+bun add ./ioi-folding-tabs-0.1.0.tgz
 ```
 
 ```tsx

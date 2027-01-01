@@ -1,0 +1,19 @@
+{
+  "name": "@ioi/nitro-speech",
+  "version": "0.1.0",
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "files": [
+    "dist",
+    "android",
+    "ios",
+    "nitrogen/generated",
+    "*.podspec",
+    "nitro.json"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native": ">=0.83 <0.89",
+    "react-native-nitro-modules": "0.37.2"
+  }
+}

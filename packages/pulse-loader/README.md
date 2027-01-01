@@ -3,7 +3,7 @@
 An animated ring with a static reduced-motion state.
 
 ```sh
-bun add @ioi/pulse-loader
+bun add ./ioi-pulse-loader-0.1.0.tgz
 ```
 
 ```tsx

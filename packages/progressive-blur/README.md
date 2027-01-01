@@ -3,7 +3,7 @@
 A masked gradient fades a native blur at the top or bottom of a view.
 
 ```sh
-bun add @ioi/progressive-blur
+bun add ./ioi-progressive-blur-0.1.0.tgz
 bunx expo install expo-blur expo-linear-gradient @react-native-masked-view/masked-view --bun
 ```
 

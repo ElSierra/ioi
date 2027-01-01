@@ -1,0 +1,26 @@
+{
+  "cxxNamespace": [
+    "ioispeech"
+  ],
+  "ios": {
+    "iosModuleName": "IoiSpeech"
+  },
+  "android": {
+    "androidNamespace": [
+      "ioispeech"
+    ],
+    "androidCxxLibName": "IoiSpeech"
+  },
+  "autolinking": {
+    "IoiSpeech": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridIoiSpeech"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridIoiSpeech"
+      }
+    }
+  }
+}

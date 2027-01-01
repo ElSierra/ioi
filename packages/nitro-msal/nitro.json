@@ -1,0 +1,26 @@
+{
+  "cxxNamespace": [
+    "ioimsal"
+  ],
+  "ios": {
+    "iosModuleName": "IoiMsal"
+  },
+  "android": {
+    "androidNamespace": [
+      "ioimsal"
+    ],
+    "androidCxxLibName": "IoiMsal"
+  },
+  "autolinking": {
+    "IoiMsal": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridIoiMsal"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridIoiMsal"
+      }
+    }
+  }
+}

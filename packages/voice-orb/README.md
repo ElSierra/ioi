@@ -3,7 +3,7 @@
 A two-layer Skia shader with a slot for your own mark.
 
 ```sh
-bun add @ioi/voice-orb
+bun add ./ioi-voice-orb-0.1.0.tgz
 bunx expo install @shopify/react-native-skia react-native-reanimated react-native-worklets --bun
 ```
 

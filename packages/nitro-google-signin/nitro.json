@@ -1,0 +1,26 @@
+{
+  "cxxNamespace": [
+    "ioigoogle"
+  ],
+  "ios": {
+    "iosModuleName": "IoiGoogle"
+  },
+  "android": {
+    "androidNamespace": [
+      "ioigoogle"
+    ],
+    "androidCxxLibName": "IoiGoogle"
+  },
+  "autolinking": {
+    "IoiGoogle": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridIoiGoogle"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridIoiGoogle"
+      }
+    }
+  }
+}

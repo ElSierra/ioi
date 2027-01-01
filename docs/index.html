@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@ioi · React Native package reference</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:#172339;font:16px/1.6 system-ui}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:5vw;max-width:1140px;margin:auto;padding:42px 4%}
+nav{position:sticky;top:24px;max-height:93vh;overflow:auto;align-self:start}
+nav strong{font:bold 32px monospace;letter-spacing:-2px}nav h2,small{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#56627b;margin:24px 0 6px;font-weight:700}
+a{display:block;color:inherit;text-decoration:none;padding:5px 10px;border-radius:7px}a:hover,a[aria-current]{background:#dfe8ff;color:#2049b4}
+header{background:#17388b;color:white;padding:clamp(22px,4vw,48px);border-radius:22px}header small{color:#bfe6f9}
+h1,h2{letter-spacing:-.04em;line-height:1.15}h1{font-size:clamp(32px,5vw,55px);margin:14px 0}h2{font-size:26px;margin:8px 0}
+article{margin:26px 0;background:white;border:1px solid #dbe2ef;border-radius:20px;padding:clamp(18px,3vw,36px);scroll-margin-top:20px;overflow-wrap:anywhere}
+article:target{border-color:#4976ec}pre{overflow:auto;background:#111c32;color:#daf6ff;padding:19px;border-radius:12px;font-size:14px}
+footer{border-top:1px solid #dbe2ef;padding-top:16px;color:#52607b;font-size:14px}
+button{cursor:pointer;display:block;margin-left:auto;border:0;border-radius:6px;background:#263b60;color:white;font:inherit;padding:3px 10px}
+@media(max-width:760px){.layout{display:block;padding-top:16px}nav{position:static;max-height:none;margin-bottom:24px}nav a{display:inline-block;font-size:14px}nav h2{margin-top:14px}}
+@media(prefers-color-scheme:dark){body{background:#0b101b;color:#e7edff}article{background:#171f31;border-color:#33415a}small,footer,nav h2{color:#bcc9e0}}
+</style></head><body><div class="layout"><nav aria-label="Packages"><strong>@ioi</strong><h2>Interface</h2><a href="#animated-splash">animated-splash</a><a href="#branded-qr">branded-qr</a><a href="#folding-tabs">folding-tabs</a><a href="#liquid-refresh">liquid-refresh</a><a href="#progressive-blur">progressive-blur</a><a href="#pulse-loader">pulse-loader</a><a href="#voice-orb">voice-orb</a><h2>Native modules</h2><a href="#nitro-google-signin">nitro-google-signin</a><a href="#nitro-msal">nitro-msal</a><a href="#nitro-speech">nitro-speech</a><a href="#wifi-join">wifi-join</a><h2>Utilities</h2><a href="#update-gate">update-gate</a><a href="#wifi-qr">wifi-qr</a></nav>
+<main><header><small>React Native / Developer reference</small><h1>13 independent packages</h1>
+Install only what your app needs. These previews are distributed as local archives. Place the chosen .tgz in your app directory before running its install command.</header>
+<p>With repository access, run <code>bun install --frozen-lockfile</code> and <code>bun run pack:all</code> to create the archives in <code>archives/</code>. Examples assume your app supplies callbacks and assets. Native bridges have mock coverage only. Test on devices before shipping.</p>
+<article id="animated-splash"><small>Interface / v0.1.0</small>
+      <h2>@ioi/animated-splash</h2><p>A Lottie overlay that waits for the app and intro animation to finish.</p>
+<pre><code class="language-sh">bun add ./ioi-animated-splash-0.1.0.tgz
+bunx expo install lottie-react-native --bun
+</code></pre>
+<pre><code class="language-tsx">import { AnimatedSplash } from '@ioi/animated-splash'
+
+&lt;AnimatedSplash source={require(&quot;./intro.json&quot;)} ready={ready} onLayoutReady={hideNativeSplash}&gt;
+  &lt;App /&gt;
+&lt;/AnimatedSplash&gt;
+</code></pre>
+<p>Keep native launch configuration in the host. The overlay begins after JavaScript starts. Call your native splash hide function on layout. Animation failure or timeout (6000 ms by default) releases the animation wait. The app must still signal ready.</p>
+<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · lottie-react-native ~7.5.0</footer></article><article id="branded-qr"><small>Interface / v0.1.0</small>
+      <h2>@ioi/branded-qr</h2><p>Rounded SVG QR codes with UTF-8 support and optional center artwork.</p>
+<pre><code class="language-sh">bun add ./ioi-branded-qr-0.1.0.tgz
+bunx expo install react-native-svg --bun
+</code></pre>
+<pre><code class="language-tsx">import { BrandedQr } from '@ioi/branded-qr'
+
+&lt;BrandedQr value=&quot;https://example.org&quot; size={260} label=&quot;Open website&quot; logo={&lt;Logo /&gt;} /&gt;
+</code></pre>
+<p>Use three- or six-digit hex colors with high contrast. Size your logo to fill its container. Test scanning on real devices before distribution.</p>
+<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-svg 15.16.0</footer></article><article id="folding-tabs"><small>Interface / v0.1.0</small>
+      <h2>@ioi/folding-tabs</h2><p>A controlled tab selection with a folding pill and an accessible expand button.</p>
+<pre><code class="language-sh">bun add ./ioi-folding-tabs-0.1.0.tgz
+</code></pre>
+<pre><code class="language-tsx">import { FoldingTabs } from '@ioi/folding-tabs'
+
+&lt;FoldingTabs selected={route} onSelect={setRoute}
+  tabs={[{ key: &quot;home&quot;, label: &quot;Home&quot; }, { key: &quot;inbox&quot;, label: &quot;Inbox&quot;, badge: &quot;3&quot; }]} /&gt;
+</code></pre>
+<p>Supply a tab icon as a function of its selected state. Pass collapsed and onCollapsedChange together to control folding externally.</p>
+<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89</footer></article><article id="liquid-refresh"><small>Interface / v0.1.0</small>
+      <h2>@ioi/liquid-refresh</h2><p>A native refresh control with optional protection against duplicate refresh requests.</p>
+<pre><code class="language-sh">bun add ./ioi-liquid-refresh-0.1.0.tgz
+</code></pre>
+<pre><code class="language-tsx">import { LiquidRefresh, useLiquidRefresh } from '@ioi/liquid-refresh'
+
+const refresh = useLiquidRefresh(loadItems, showError)
+return &lt;ScrollView refreshControl={&lt;LiquidRefresh {...refresh} /&gt;} /&gt;
+</code></pre>
+<p>Import ScrollView from React Native. Supply an async loadItems and an error handler. You can also pass refreshing and onRefresh directly. Uses the platform spinner.</p>
+<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89</footer></article><article id="progressive-blur"><small>Interface / v0.1.0</small>
+      <h2>@ioi/progressive-blur</h2><p>A masked gradient fades a native blur at the top or bottom of a view.</p>
+<pre><code class="language-sh">bun add ./ioi-progressive-blur-0.1.0.tgz
+bunx expo install expo-blur expo-linear-gradient @react-native-masked-view/masked-view --bun
+</code></pre>
+<pre><code class="language-tsx">import { BlurTarget, ProgressiveBlur } from '@ioi/progressive-blur'
+
+const target = useRef&lt;View&gt;(null)
+return &lt;View&gt;
+  &lt;BlurTarget ref={target}&gt;&lt;Content /&gt;&lt;/BlurTarget&gt;
+  &lt;ProgressiveBlur blurTarget={target} edge=&quot;top&quot; height={96}
+    style={{ position: &quot;absolute&quot;, top: 0, left: 0, right: 0 }} /&gt;
+&lt;/View&gt;
+</code></pre>
+<p>Import useRef from React and View from React Native. Render the target first and pass its ref on Android. The mask varies opacity over a fixed blur intensity. Use edge=&quot;all&quot; for uniform blur.</p>
+<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · expo-blur ~58.0.7 · expo-linear-gradient ~58.0.4 · @react-native-masked-view/masked-view 0.3.2</footer></article><article id="pulse-loader"><small>Interface / v0.1.0</small>
+      <h2>@ioi/pulse-loader</h2><p>An animated ring with a static reduced-motion state.</p>
+<pre><code class="language-sh">bun add ./ioi-pulse-loader-0.1.0.tgz
+</code></pre>
+<pre><code class="language-tsx">import { PulseLoader } from '@ioi/pulse-loader'
+
+&lt;PulseLoader size={56} duration={950} label=&quot;Loading orders&quot; /&gt;
+</code></pre>
+<p>Duration is in milliseconds. Set color for the dots and accent for the expanding ring.</p>
+<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89</footer></article><article id="voice-orb"><small>Interface / v0.1.0</small>
+      <h2>@ioi/voice-orb</h2><p>A two-layer Skia shader with a slot for your own mark.</p>
+<pre><code class="language-sh">bun add ./ioi-voice-orb-0.1.0.tgz
+bunx expo install @shopify/react-native-skia react-native-reanimated react-native-worklets --bun
+</code></pre>
+<pre><code class="language-tsx">import { VoiceOrb } from '@ioi/voice-orb'
+
+&lt;VoiceOrb size={144} active={listening} amplitude={level} /&gt;
+</code></pre>
+<p>Supply normalized amplitude from 0 to 1. Configure Reanimated 4 and Worklets in the host app. Leave room for the glow, which spans 1.7 times the size. The component uses no microphone permission.</p>
+<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · @shopify/react-native-skia 2.14.0 · react-native-reanimated 4.7.1 · react-native-worklets 0.13.3</footer></article><article id="nitro-google-signin"><small>Native modules / v0.1.0</small>
+      <h2>@ioi/nitro-google-signin</h2><p>Sign in with Google using Credential Manager and Google Sign-In.</p>
+<pre><code class="language-sh">bun add ./ioi-nitro-google-signin-0.1.0.tgz
+bun add react-native-nitro-modules@0.37.2
+</code></pre>
+<pre><code class="language-tsx">import { signIn, signOut } from '@ioi/nitro-google-signin'
+
+const result = await signIn()
+if (result.type === &quot;success&quot; &amp;&amp; result.idToken) {
+  await verifyOnServer(result.idToken)
+}
+</code></pre>
+<p>Register the Android package and signing certificate. Set application metadata com.ioi.google.SERVER_CLIENT_ID to the web OAuth client ID.</p>
+<p>On iOS set GIDClientID and GIDServerClientID in Info.plist. Add the reversed iOS client ID as a URL scheme and forward incoming sign-in URLs to GIDSignIn. Handle cancellation and errors. Verify token audience on your server.</p>
+<p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-nitro-modules 0.37.2</footer></article><article id="nitro-msal"><small>Native modules / v0.1.0</small>
+      <h2>@ioi/nitro-msal</h2><p>Sign in with Microsoft using MSAL.</p>
+<pre><code class="language-sh">bun add ./ioi-nitro-msal-0.1.0.tgz
+bun add react-native-nitro-modules@0.37.2
+</code></pre>
+<pre><code class="language-tsx">import { signIn, signOut } from '@ioi/nitro-msal'
+
+const result = await signIn()
+if (result.type === &quot;success&quot; &amp;&amp; result.idToken) {
+  await verifyOnServer(result.idToken)
+}
+</code></pre>
+<p>Register the app in Microsoft Entra for User.Read and email. On Android set application metadata com.ioi.msal.CLIENT_ID, com.ioi.msal.DIRECTORY (such as organizations) and com.ioi.msal.REDIRECT_URI. Configure BrowserTabActivity with the matching package and signing hash.</p>
+<p>On iOS set IoiMsalClientId and IoiMsalAuthority (full authority URL) in Info.plist. Register msauth.<bundle-id>://auth, enable MSAL keychain sharing and forward redirect URLs to MSAL. Handle cancellation and errors. Keep tokens out of logs.</p>
+<p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-nitro-modules 0.37.2</footer></article><article id="nitro-speech"><small>Native modules / v0.1.0</small>
+      <h2>@ioi/nitro-speech</h2><p>Record microphone audio to a temporary M4A file.</p>
+<pre><code class="language-sh">bun add ./ioi-nitro-speech-0.1.0.tgz
+bun add react-native-nitro-modules@0.37.2
+</code></pre>
+<pre><code class="language-tsx">import { start, stop, cancel } from '@ioi/nitro-speech'
+
+await start()
+// When the user finishes
+const fileUri = await stop()
+</code></pre>
+<p>Set NSMicrophoneUsageDescription on iOS. Request microphone access before starting, including Android RECORD_AUDIO at runtime. Call cancel() to discard an active recording. Move or delete the returned file when finished. Transcription is outside this package.</p>
+<p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-nitro-modules 0.37.2</footer></article><article id="wifi-join"><small>Native modules / v0.1.0</small>
+      <h2>@ioi/wifi-join</h2><p>Offer a Wi-Fi network and withdraw the app’s configuration.</p>
+<pre><code class="language-sh">bun add ./ioi-wifi-join-0.1.0.tgz
+bun add react-native-nitro-modules@0.37.2
+</code></pre>
+<pre><code class="language-tsx">import { join, remove } from '@ioi/wifi-join'
+
+const status = await join(&quot;Studio&quot;, passphrase)
+// On disconnect or checkout
+await remove(&quot;Studio&quot;)
+</code></pre>
+<p>On iOS enable Hotspot Configuration. Expect joined or cancelled. Android 11+ uses network suggestions and returns saved, pending, denied or wifiOff. A saved suggestion does not guarantee connection. Earlier Android versions return unsupported. Omit the passphrase for open networks. Use 8–63 characters for personal networks.</p>
+<p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-nitro-modules 0.37.2</footer></article><article id="update-gate"><small>Utilities / v0.1.0</small>
+      <h2>@ioi/update-gate</h2><p>Show a required or optional update prompt based on build numbers.</p>
+<pre><code class="language-sh">bun add ./ioi-update-gate-0.1.0.tgz
+</code></pre>
+<pre><code class="language-tsx">import { UpdateGate } from '@ioi/update-gate'
+
+&lt;UpdateGate current={12} minimum={10} latest={14} onUpdate={openStore}&gt;
+  &lt;App /&gt;
+&lt;/UpdateGate&gt;
+</code></pre>
+<p>Supply nonnegative integer builds and a store callback. Below minimum, the user must update. Between minimum and latest, Later dismisses the prompt for this build until unmount. Use updateStatus for a custom screen.</p>
+
+      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89</footer></article><article id="wifi-qr"><small>Utilities / v0.1.0</small>
+      <h2>@ioi/wifi-qr</h2><p>Encode and parse Wi-Fi QR payloads in TypeScript.</p>
+<pre><code class="language-sh">bun add ./ioi-wifi-qr-0.1.0.tgz
+</code></pre>
+<pre><code class="language-tsx">import { wifiQrText, parseWifiQr } from '@ioi/wifi-qr'
+
+const text = wifiQrText({ ssid: &quot;Studio&quot;, password: passphrase })
+const network = parseWifiQr(text)
+</code></pre>
+<p>Pass text to any QR renderer. The payload contains the password in plain text. Omit password for an open network. Parsing throws on unsupported security types or malformed fields. No native dependencies.</p>
+
+      </article></main></div><script>
+function highlight(){for(const a of document.links){if(a.hash===location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
+highlight();addEventListener('hashchange',highlight);
+if(navigator.clipboard)for(const pre of document.querySelectorAll('pre')){
+const b=document.createElement('button');b.textContent='Copy';
+b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.querySelector('code').textContent);b.textContent='Copied'}catch{b.textContent='Select code manually'}setTimeout(()=>b.textContent='Copy',1800)};
+pre.prepend(b)}
+</script></body></html>

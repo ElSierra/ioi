@@ -1,0 +1,26 @@
+{
+  "cxxNamespace": [
+    "ioiwifi"
+  ],
+  "ios": {
+    "iosModuleName": "IoiWifi"
+  },
+  "android": {
+    "androidNamespace": [
+      "ioiwifi"
+    ],
+    "androidCxxLibName": "IoiWifi"
+  },
+  "autolinking": {
+    "IoiWifi": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridIoiWifi"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridIoiWifi"
+      }
+    }
+  }
+}

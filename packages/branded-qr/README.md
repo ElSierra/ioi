@@ -3,7 +3,7 @@
 Rounded SVG QR codes with UTF-8 support and optional center artwork.
 
 ```sh
-bun add @ioi/branded-qr
+bun add ./ioi-branded-qr-0.1.0.tgz
 bunx expo install react-native-svg --bun
 ```
 
