@@ -1,0 +1,18 @@
+{
+  "name": "@ioi/progressive-blur",
+  "version": "0.1.0",
+  "description": "React Native progressive blur for iOS and Android",
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native": ">=0.83 <0.89",
+    "expo-blur": "~58.0.7",
+    "expo-linear-gradient": "~58.0.4",
+    "@react-native-masked-view/masked-view": "0.3.2"
+  }
+}

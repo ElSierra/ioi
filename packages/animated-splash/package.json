@@ -1,0 +1,16 @@
+{
+  "name": "@ioi/animated-splash",
+  "version": "0.1.0",
+  "description": "React Native animated splash for iOS and Android",
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native": ">=0.83 <0.89",
+    "lottie-react-native": "~7.5.0"
+  }
+}

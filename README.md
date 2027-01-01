@@ -1,0 +1,26 @@
+# @ioi mobile UI
+
+Seven independent React Native packages adapted from Meetadesk. Each link includes installation instructions and usage.
+
+- [@ioi/progressive-blur](packages/progressive-blur/README.md) — A masked gradient fades a native blur at the top or bottom of a view.
+- [@ioi/folding-tabs](packages/folding-tabs/README.md) — A controlled tab selection with a folding pill and an accessible expand button.
+- [@ioi/voice-orb](packages/voice-orb/README.md) — A two-layer Skia shader with a slot for your own mark.
+- [@ioi/liquid-refresh](packages/liquid-refresh/README.md) — A native refresh control with optional protection against duplicate refresh requests.
+- [@ioi/animated-splash](packages/animated-splash/README.md) — A Lottie overlay that waits for the app and intro animation to finish.
+- [@ioi/pulse-loader](packages/pulse-loader/README.md) — An animated ring with a static reduced-motion state.
+- [@ioi/branded-qr](packages/branded-qr/README.md) — Rounded SVG QR codes with UTF-8 support and optional center artwork.
+
+## Local development
+
+```sh
+bun install --frozen-lockfile
+bun run lint
+bun run typecheck
+bun run test
+```
+
+The test script builds all seven packages before running React tests with mocked native views and rasterized QR decoding checks. To create a local archive after building, run `bun pm pack` inside a package directory. Install the resulting .tgz in a test app with `bun add <path-to-archive>` and install its peer dependencies.
+
+## Release checks
+
+Verify on Android and iOS with reduced motion enabled and disabled. Check blur over scrolling content, shader rendering and frame rate, splash handoff on cold launch, folding with large text, refresh gestures, loader lifecycle and QR scanning. Confirm npm scope ownership and choose a distribution license before publishing.
