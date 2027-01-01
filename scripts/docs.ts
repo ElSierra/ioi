@@ -35,6 +35,21 @@ const groups = [
 	},
 ] as const;
 const escape = Bun.escapeHTML;
+const captions: Record<string, string> = {
+	"nitro-google-signin": "Checking Google sign-in without a client ID",
+	"nitro-msal": "Checking Microsoft sign-in without a client ID",
+	"wifi-join": "Entering a network name without connecting",
+	"nitro-speech": "Requesting microphone permission",
+	"update-gate": "Simulating an app update",
+};
+const apk =
+	"https://github.com/ElSierra/ioi/releases/download/gallery-v0.1.0/ioi-gallery.apk";
+function recording(name: string, label: string) {
+	const caption = captions[name] || label + " on Android";
+	return `<h2>Android demo</h2><div class="recording">
+		<video controls playsinline preload="none" aria-label="${escape(caption)}" poster="demos/${name}.webp" src="demos/${name}.mp4"></video>
+		<div><h3>${escape(caption)}</h3><p>Silent screen recording from a Pixel emulator.</p><a href="${apk}">Download demo APK ${icon("external")}</a></div></div>`;
+}
 const names = groups.flatMap((g) => [...g.names] as string[]);
 const title = (slug: string) =>
 	slug
@@ -108,6 +123,7 @@ for (const g of groups) {
    <div class="meta">${icon("box")}<code>${pkg.name}</code> v${pkg.version}${copy("guide")}</div>
    <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
    ${code(parts[1].slice(2).trim())}
+   ${recording(name, label)}
    <h2>Usage</h2>${code(parts[3].slice(3).trim(), false)}
    <h2>${g.id === "native" ? "Native setup" : "Usage notes"}</h2>
    ${parts[4]
@@ -115,7 +131,7 @@ for (const g of groups) {
 			.split(/\n\n+/)
 			.map((p) => `<p>${escape(p)}</p>`)
 			.join("")}
-   ${g.id === "native" ? '<p class="note">Native services have been tested with mocked bridges. Verify behavior on physical devices before shipping.</p>' : ""}
+   ${g.id === "native" ? '<p class="note">These emulator previews cover setup. Verify native behavior on physical devices before shipping.</p>' : ""}
    ${peers ? `<h2>Peer dependencies</h2><dl>${peers}</dl>` : ""}
    <footer><a href="#${names[i - 1] ?? "packages"}">← ${title(names[i - 1] ?? "packages")}</a><a href="#${names[i + 1] ?? "home"}">${title(names[i + 1] ?? "home")} →</a></footer>
    <template>${escape(md)}</template></article>`;
@@ -148,7 +164,7 @@ ${sidebar}</nav></aside>
 <p class="intro">Build your app with 13 independent UI components, native modules, and utilities.</p>
 <section class="quick"><h2>${icon("bolt")}Quick start</h2>
 ${code("bun add ./ioi-pulse-loader-0.1.0.tgz")}
-<p>Start with the <a href="#installation">local archive</a>, then add <a href="#pulse-loader">Pulse Loader</a> to your app.</p></section>
+<p>Start with the <a href="#installation">local archive</a> or <a href="${apk}">download the Android demo APK ↓</a>.</p></section>
 ${banners}</div>
 <div id="installation"><h1>Installation</h1>
 <p class="intro">Each package ships as a separate Bun archive. These previews are not published on npm.</p>

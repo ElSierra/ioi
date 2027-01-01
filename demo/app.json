@@ -1,0 +1,17 @@
+{
+	"expo": {
+		"name": "ioi Gallery",
+		"slug": "ioi-gallery",
+		"scheme": "ioigallery",
+		"version": "0.1.0",
+		"orientation": "portrait",
+		"android": {
+			"package": "dev.elsierra.ioigallery",
+			"blockedPermissions": [
+				"android.permission.READ_EXTERNAL_STORAGE",
+				"android.permission.WRITE_EXTERNAL_STORAGE",
+				"android.permission.SYSTEM_ALERT_WINDOW"
+			]
+		}
+	}
+}

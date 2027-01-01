@@ -17,6 +17,10 @@ Thirteen independent packages adapted from Meetadesk. [Browse the documentation]
 - [@ioi/wifi-join](packages/wifi-join/README.md) — Offer a Wi-Fi network and withdraw the app’s configuration.
 - [@ioi/wifi-qr](packages/wifi-qr/README.md) — Encode and parse Wi-Fi QR payloads in TypeScript.
 
+## Android gallery
+
+[Download the demo APK](https://github.com/ElSierra/ioi/releases/download/gallery-v0.1.0/ioi-gallery.apk) or [build it locally](demo/README.md). Each [package guide](https://elsierra.github.io/ioi/#packages) includes a silent emulator recording. Authentication demos show setup checks without OAuth credentials. The Wi-Fi and speech previews stop before connecting or recording audio.
+
 ## Local development
 
 ```sh

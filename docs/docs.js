@@ -43,7 +43,10 @@ const links = [...document.querySelectorAll("aside a")];
 function route() {
 	const target = document.getElementById(location.hash.slice(1));
 	const page = pages.find((p) => p.contains(target)) || $("#home");
-	for (const p of pages) p.hidden = p !== page;
+	for (const p of pages) {
+		p.hidden = p !== page;
+		if (p.hidden) p.querySelector("video")?.pause();
+	}
 	document.title =
 		page.id === "home"
 			? "ioi Docs"

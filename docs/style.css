@@ -742,3 +742,41 @@ body.open {
 		font-size: 13px;
 	}
 }
+.recording {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+	background: var(--soft);
+	border-radius: 20px;
+	border: 1px solid var(--line);
+	padding: 24px;
+}
+.recording video {
+	width: 200px;
+	max-width: 100%;
+	aspect-ratio: 672 / 1360;
+	background: #101826;
+	border-radius: 18px;
+	box-shadow: 0 6px 14px #0002;
+}
+.recording h3 {
+	font-size: 20px;
+	margin: 0;
+	letter-spacing: -0.025em;
+	line-height: 1.35;
+}
+.recording p {
+	color: var(--text);
+	font-size: 14px;
+}
+.recording svg {
+	vertical-align: middle;
+	width: 15px;
+}
+@media (max-width: 600px) {
+	.recording {
+		flex-direction: column;
+		gap: 18px;
+		text-align: center;
+	}
+}

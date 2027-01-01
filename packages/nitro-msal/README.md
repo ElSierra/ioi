@@ -16,6 +16,8 @@ if (result.type === "success" && result.idToken) {
 }
 ```
 
+Add https://pkgs.dev.azure.com/MicrosoftDeviceSDK/DuoSDK-Public/_packaging/Duo-SDK-Feed/maven/v1 to the Android project's Maven repositories for the com.microsoft.device.display group. MSAL requires display-mask even before sign-in is configured. The gallery build in demo/build.ps1 shows the Gradle configuration.
+
 Register the app in Microsoft Entra for User.Read and email. On Android set application metadata com.ioi.msal.CLIENT_ID, com.ioi.msal.DIRECTORY (such as organizations) and com.ioi.msal.REDIRECT_URI. Configure BrowserTabActivity with the matching package and signing hash.
 
 On iOS set IoiMsalClientId and IoiMsalAuthority (full authority URL) in Info.plist. Register msauth.<bundle-id>://auth, enable MSAL keychain sharing and forward redirect URLs to MSAL. Handle cancellation and errors. Keep tokens out of logs.
