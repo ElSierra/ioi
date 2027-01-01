@@ -15,5 +15,20 @@
     "react": "^19.0.0",
     "react-native": ">=0.83 <0.89",
     "react-native-nitro-modules": "0.37.2"
+  },
+  "description": "Offer a Wi-Fi network and withdraw the app’s configuration.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#wifi-join",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/wifi-join"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

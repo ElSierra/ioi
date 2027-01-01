@@ -1,80 +1,212 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@ioi · React Native package reference</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:#172339;font:16px/1.6 system-ui}
-.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:5vw;max-width:1140px;margin:auto;padding:42px 4%}
-nav{position:sticky;top:24px;max-height:93vh;overflow:auto;align-self:start}
-nav strong{font:bold 32px monospace;letter-spacing:-2px}nav h2,small{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#56627b;margin:24px 0 6px;font-weight:700}
-a{display:block;color:inherit;text-decoration:none;padding:5px 10px;border-radius:7px}a:hover,a[aria-current]{background:#dfe8ff;color:#2049b4}
-header{background:#17388b;color:white;padding:clamp(22px,4vw,48px);border-radius:22px}header small{color:#bfe6f9}
-h1,h2{letter-spacing:-.04em;line-height:1.15}h1{font-size:clamp(32px,5vw,55px);margin:14px 0}h2{font-size:26px;margin:8px 0}
-article{margin:26px 0;background:white;border:1px solid #dbe2ef;border-radius:20px;padding:clamp(18px,3vw,36px);scroll-margin-top:20px;overflow-wrap:anywhere}
-article:target{border-color:#4976ec}pre{overflow:auto;background:#111c32;color:#daf6ff;padding:19px;border-radius:12px;font-size:14px}
-footer{border-top:1px solid #dbe2ef;padding-top:16px;color:#52607b;font-size:14px}
-button{cursor:pointer;display:block;margin-left:auto;border:0;border-radius:6px;background:#263b60;color:white;font:inherit;padding:3px 10px}
-@media(max-width:760px){.layout{display:block;padding-top:16px}nav{position:static;max-height:none;margin-bottom:24px}nav a{display:inline-block;font-size:14px}nav h2{margin-top:14px}}
-@media(prefers-color-scheme:dark){body{background:#0b101b;color:#e7edff}article{background:#171f31;border-color:#33415a}small,footer,nav h2{color:#bcc9e0}}
-</style></head><body><div class="layout"><nav aria-label="Packages"><strong>@ioi</strong><h2>Interface</h2><a href="#animated-splash">animated-splash</a><a href="#branded-qr">branded-qr</a><a href="#folding-tabs">folding-tabs</a><a href="#liquid-refresh">liquid-refresh</a><a href="#progressive-blur">progressive-blur</a><a href="#pulse-loader">pulse-loader</a><a href="#voice-orb">voice-orb</a><h2>Native modules</h2><a href="#nitro-google-signin">nitro-google-signin</a><a href="#nitro-msal">nitro-msal</a><a href="#nitro-speech">nitro-speech</a><a href="#wifi-join">wifi-join</a><h2>Utilities</h2><a href="#update-gate">update-gate</a><a href="#wifi-qr">wifi-qr</a></nav>
-<main><header><small>React Native / Developer reference</small><h1>13 independent packages</h1>
-Install only what your app needs. These previews are distributed as local archives. Place the chosen .tgz in your app directory before running its install command.</header>
-<p>With repository access, run <code>bun install --frozen-lockfile</code> and <code>bun run pack:all</code> to create the archives in <code>archives/</code>. Examples assume your app supplies callbacks and assets. Native bridges have mock coverage only. Test on devices before shipping.</p>
-<article id="animated-splash"><small>Interface / v0.1.0</small>
-      <h2>@ioi/animated-splash</h2><p>A Lottie overlay that waits for the app and intro animation to finish.</p>
-<pre><code class="language-sh">bun add ./ioi-animated-splash-0.1.0.tgz
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ioi Docs</title><link rel="stylesheet" href="style.css">
+<script defer src="docs.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><button class="mobile" id="menu" aria-label="Open navigation" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><a class="brand" href="#home" aria-label="ioi Docs home"><svg viewBox="0 0 49 26" width="49" height="26" fill="currentColor" aria-hidden="true"><circle cx="5" cy="4" r="3.6"/><circle cx="44" cy="4" r="3.6"/><path d="M2 10h6v15H2zm39 0h6v15h-6z"/><circle cx="24.5" cy="14" r="9" stroke="currentColor" fill="none" stroke-width="6"/></svg><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></i>Docs</a>
+<a class="toplink" href="#packages">Packages</a><a class="toplink" href="https://github.com/ElSierra/ioi" title="Source repository">GitHub <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H4v15h15v-6M13 3h8v8m0-8L10 14"/></svg></a>
+<button class="mobile search" aria-label="Search docs"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+<label><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 0v20a10 10 0 0 0 0-20"/></svg><select aria-label="Theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<aside aria-label="Documentation">
+<div class="tools"><button class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>Search docs <kbd>Ctrl K</kbd></button>
+<nav aria-label="Categories"><a title="Home" aria-label="Home" href="#home"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-8 9 8v11h-6v-8H9v8z"/></svg></a><a title="User interface" aria-label="User interface" href="#interface"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></a><a title="Native modules" aria-label="Native modules" href="#native"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg></a><a title="Utilities" aria-label="Utilities" href="#utilities"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></a></nav></div>
+<nav class="links" aria-label="Documentation pages"><h2><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Get started</h2>
+<a class="item" href="#home">Overview</a><a class="item" href="#installation">Installation</a><a class="item" href="#packages">All packages</a>
+<h2><a href="#interface"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>User interface</a></h2><a class="item" href="#animated-splash">Animated Splash</a><a class="item" href="#branded-qr">Branded QR</a><a class="item" href="#folding-tabs">Folding Tabs</a><a class="item" href="#liquid-refresh">Liquid Refresh</a><a class="item" href="#progressive-blur">Progressive Blur</a><a class="item" href="#pulse-loader">Pulse Loader</a><a class="item" href="#voice-orb">Voice Orb</a><h2><a href="#native"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg>Native modules</a></h2><a class="item" href="#nitro-google-signin">Nitro Google Sign-In</a><a class="item" href="#nitro-msal">Nitro MSAL</a><a class="item" href="#nitro-speech">Nitro Speech</a><a class="item" href="#wifi-join">Wi-Fi Join</a><h2><a href="#utilities"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Utilities</a></h2><a class="item" href="#update-gate">Update Gate</a><a class="item" href="#wifi-qr">Wi-Fi QR</a></nav></aside>
+<button class="collapse" aria-label="Collapse navigation" aria-expanded="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<main id="main" tabindex="-1">
+<div id="home">
+<h1>React Native packages for iOS and Android</h1>
+<p class="intro">Build your app with 13 independent UI components, native modules, and utilities.</p>
+<section class="quick"><h2><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 1 3 14h8l-1 9 11-13h-8z"/></svg>Quick start</h2>
+<div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-pulse-loader-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz</code></pre></div>
+<p>Start with the <a href="#installation">local archive</a>, then add <a href="#pulse-loader">Pulse Loader</a> to your app.</p></section>
+<a class="banner interface" href="#interface"><h2>Explore UI components for iOS and Android</h2><span>Browse components<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span><img src="interface.svg" alt=""></a><a class="banner native" href="#native"><h2>Connect to native device features</h2><span>Explore native modules<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span><img src="native.svg" alt=""></a><a class="banner utilities" href="#utilities"><h2>Manage app updates and Wi-Fi QR codes</h2><span>View utilities<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span><img src="utilities.svg" alt=""></a></div>
+<div id="installation"><h1>Installation</h1>
+<p class="intro">Each package ships as a separate Bun archive. These previews are not published on npm.</p>
+<h2>Get the archive</h2><p>If you have a <code>.tgz</code> file, copy it into your app directory. To build the archives yourself, clone the <a href="https://github.com/ElSierra/ioi">repository</a> and run these commands from its root.</p>
+<div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> install --frozen-lockfile
+<span class="keyword">bun</span> run pack:all</code></pre></div>
+<p>Choose a file from <code>archives/</code> and copy it into your app directory.</p>
+<h2>Install one package</h2><p>For example, add Pulse Loader from the directory that contains your app’s package.json.</p>
+<div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-pulse-loader-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz</code></pre></div>
+<h2>Check your setup</h2><p>Install the peer dependencies in the <a href="#packages">package guide</a>. Examples assume your app supplies the callbacks and assets. Rebuild after adding native dependencies.</p>
+<p>Nitro modules require a development build. Test permissions, sign-in and device features on physical devices before release.</p></div>
+<div id="packages"><h1>All packages</h1><p class="intro">Choose a package for installation instructions, examples, and dependencies.</p><section id="interface"><h2><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>User interface</h2><div class="list"><a href="#animated-splash"><div><strong>Animated Splash</strong><p>A Lottie overlay that waits for the app and intro animation to finish.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#branded-qr"><div><strong>Branded QR</strong><p>Rounded SVG QR codes with UTF-8 support and optional center artwork.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#folding-tabs"><div><strong>Folding Tabs</strong><p>A controlled tab selection with a folding pill and an accessible expand button.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#liquid-refresh"><div><strong>Liquid Refresh</strong><p>A native refresh control with optional protection against duplicate refresh requests.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#progressive-blur"><div><strong>Progressive Blur</strong><p>A masked gradient fades a native blur at the top or bottom of a view.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#pulse-loader"><div><strong>Pulse Loader</strong><p>An animated ring with a static reduced-motion state.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#voice-orb"><div><strong>Voice Orb</strong><p>A two-layer Skia shader with a slot for your own mark.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div></section><section id="native"><h2><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg>Native modules</h2><div class="list"><a href="#nitro-google-signin"><div><strong>Nitro Google Sign-In</strong><p>Sign in with Google using Credential Manager and Google Sign-In.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#nitro-msal"><div><strong>Nitro MSAL</strong><p>Sign in with Microsoft using MSAL.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#nitro-speech"><div><strong>Nitro Speech</strong><p>Record microphone audio to a temporary M4A file.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#wifi-join"><div><strong>Wi-Fi Join</strong><p>Offer a Wi-Fi network and withdraw the app’s configuration.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div></section><section id="utilities"><h2><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Utilities</h2><div class="list"><a href="#update-gate"><div><strong>Update Gate</strong><p>Show a required or optional update prompt based on build numbers.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><a href="#wifi-qr"><div><strong>Wi-Fi QR</strong><p>Encode and parse Wi-Fi QR payloads in TypeScript.</p></div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div></section></div>
+<article id="animated-splash" class="interface">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#interface">User interface</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i>Animated Splash</h1>
+   <p class="intro">A Lottie overlay that waits for the app and intro animation to finish.</p>
+   <div class="badges"><span>Android</span><span>iOS</span><span>React Native</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/animated-splash</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-animated-splash-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz
+<span class="keyword">bunx</span> expo install lottie-react-native --<span class="keyword">bun</span></code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { AnimatedSplash } <span class="keyword">from</span> <span class="string">&#x27;@ioi/animated-splash&#x27;</span>
+
+&lt;AnimatedSplash source={require(<span class="string">&quot;./intro.json&quot;</span>)} ready={ready} onLayoutReady={hideNativeSplash}&gt;
+  &lt;App /&gt;
+&lt;/AnimatedSplash&gt;</code></pre></div>
+   <h2>Usage notes</h2>
+   <p>Keep native launch configuration in the host. The overlay begins after JavaScript starts. Call your native splash hide function on layout. Animation failure or timeout (6000 ms by default) releases the animation wait. The app must still signal ready.</p><p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div><div><dt>lottie-react-native</dt><dd><code>~7.5.0</code></dd></div></dl>
+   <footer><a href="#packages">← Packages</a><a href="#branded-qr">Branded QR →</a></footer>
+   <template># @ioi/animated-splash
+
+A Lottie overlay that waits for the app and intro animation to finish.
+
+```sh
+bun add ./ioi-animated-splash-0.1.0.tgz
 bunx expo install lottie-react-native --bun
-</code></pre>
-<pre><code class="language-tsx">import { AnimatedSplash } from '@ioi/animated-splash'
+```
+
+```tsx
+import { AnimatedSplash } from &#x27;@ioi/animated-splash&#x27;
 
 &lt;AnimatedSplash source={require(&quot;./intro.json&quot;)} ready={ready} onLayoutReady={hideNativeSplash}&gt;
   &lt;App /&gt;
 &lt;/AnimatedSplash&gt;
-</code></pre>
-<p>Keep native launch configuration in the host. The overlay begins after JavaScript starts. Call your native splash hide function on layout. Animation failure or timeout (6000 ms by default) releases the animation wait. The app must still signal ready.</p>
-<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · lottie-react-native ~7.5.0</footer></article><article id="branded-qr"><small>Interface / v0.1.0</small>
-      <h2>@ioi/branded-qr</h2><p>Rounded SVG QR codes with UTF-8 support and optional center artwork.</p>
-<pre><code class="language-sh">bun add ./ioi-branded-qr-0.1.0.tgz
+Keep native launch configuration in the host. The overlay begins after JavaScript starts. Call your native splash hide function on layout. Animation failure or timeout (6000 ms by default) releases the animation wait. The app must still signal ready.
+
+Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</template></article><article id="branded-qr" class="interface">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#interface">User interface</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15v3h3v3m3-6h.1M15 21h.1"/></svg></i>Branded QR</h1>
+   <p class="intro">Rounded SVG QR codes with UTF-8 support and optional center artwork.</p>
+   <div class="badges"><span>Android</span><span>iOS</span><span>React Native</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/branded-qr</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-branded-qr-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz
+<span class="keyword">bunx</span> expo install react-native-svg --<span class="keyword">bun</span></code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { BrandedQr } <span class="keyword">from</span> <span class="string">&#x27;@ioi/branded-qr&#x27;</span>
+
+&lt;BrandedQr value=<span class="string">&quot;https://example.org&quot;</span> size={<span class="keyword">260</span>} label=<span class="string">&quot;Open website&quot;</span> logo={&lt;Logo /&gt;} /&gt;</code></pre></div>
+   <h2>Usage notes</h2>
+   <p>Use three- or six-digit hex colors with high contrast. Size your logo to fill its container. Test scanning on real devices before distribution.</p><p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div><div><dt>react-native-svg</dt><dd><code>15.16.0</code></dd></div></dl>
+   <footer><a href="#animated-splash">← Animated Splash</a><a href="#folding-tabs">Folding Tabs →</a></footer>
+   <template># @ioi/branded-qr
+
+Rounded SVG QR codes with UTF-8 support and optional center artwork.
+
+```sh
+bun add ./ioi-branded-qr-0.1.0.tgz
 bunx expo install react-native-svg --bun
-</code></pre>
-<pre><code class="language-tsx">import { BrandedQr } from '@ioi/branded-qr'
+```
+
+```tsx
+import { BrandedQr } from &#x27;@ioi/branded-qr&#x27;
 
 &lt;BrandedQr value=&quot;https://example.org&quot; size={260} label=&quot;Open website&quot; logo={&lt;Logo /&gt;} /&gt;
-</code></pre>
-<p>Use three- or six-digit hex colors with high contrast. Size your logo to fill its container. Test scanning on real devices before distribution.</p>
-<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-svg 15.16.0</footer></article><article id="folding-tabs"><small>Interface / v0.1.0</small>
-      <h2>@ioi/folding-tabs</h2><p>A controlled tab selection with a folding pill and an accessible expand button.</p>
-<pre><code class="language-sh">bun add ./ioi-folding-tabs-0.1.0.tgz
-</code></pre>
-<pre><code class="language-tsx">import { FoldingTabs } from '@ioi/folding-tabs'
+Use three- or six-digit hex colors with high contrast. Size your logo to fill its container. Test scanning on real devices before distribution.
+
+Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</template></article><article id="folding-tabs" class="interface">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#interface">User interface</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i>Folding Tabs</h1>
+   <p class="intro">A controlled tab selection with a folding pill and an accessible expand button.</p>
+   <div class="badges"><span>Android</span><span>iOS</span><span>React Native</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/folding-tabs</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-folding-tabs-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz</code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { FoldingTabs } <span class="keyword">from</span> <span class="string">&#x27;@ioi/folding-tabs&#x27;</span>
+
+&lt;FoldingTabs selected={route} onSelect={setRoute}
+  tabs={[{ key: <span class="string">&quot;home&quot;</span>, label: <span class="string">&quot;Home&quot;</span> }, { key: <span class="string">&quot;inbox&quot;</span>, label: <span class="string">&quot;Inbox&quot;</span>, badge: <span class="string">&quot;3&quot;</span> }]} /&gt;</code></pre></div>
+   <h2>Usage notes</h2>
+   <p>Supply a tab icon as a function of its selected state. Pass collapsed and onCollapsedChange together to control folding externally.</p><p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div></dl>
+   <footer><a href="#branded-qr">← Branded QR</a><a href="#liquid-refresh">Liquid Refresh →</a></footer>
+   <template># @ioi/folding-tabs
+
+A controlled tab selection with a folding pill and an accessible expand button.
+
+```sh
+bun add ./ioi-folding-tabs-0.1.0.tgz
+```
+
+```tsx
+import { FoldingTabs } from &#x27;@ioi/folding-tabs&#x27;
 
 &lt;FoldingTabs selected={route} onSelect={setRoute}
   tabs={[{ key: &quot;home&quot;, label: &quot;Home&quot; }, { key: &quot;inbox&quot;, label: &quot;Inbox&quot;, badge: &quot;3&quot; }]} /&gt;
-</code></pre>
-<p>Supply a tab icon as a function of its selected state. Pass collapsed and onCollapsedChange together to control folding externally.</p>
-<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89</footer></article><article id="liquid-refresh"><small>Interface / v0.1.0</small>
-      <h2>@ioi/liquid-refresh</h2><p>A native refresh control with optional protection against duplicate refresh requests.</p>
-<pre><code class="language-sh">bun add ./ioi-liquid-refresh-0.1.0.tgz
-</code></pre>
-<pre><code class="language-tsx">import { LiquidRefresh, useLiquidRefresh } from '@ioi/liquid-refresh'
+Supply a tab icon as a function of its selected state. Pass collapsed and onCollapsedChange together to control folding externally.
+
+Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</template></article><article id="liquid-refresh" class="interface">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#interface">User interface</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i>Liquid Refresh</h1>
+   <p class="intro">A native refresh control with optional protection against duplicate refresh requests.</p>
+   <div class="badges"><span>Android</span><span>iOS</span><span>React Native</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/liquid-refresh</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-liquid-refresh-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz</code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { LiquidRefresh, useLiquidRefresh } <span class="keyword">from</span> <span class="string">&#x27;@ioi/liquid-refresh&#x27;</span>
+
+<span class="keyword">const</span> refresh = useLiquidRefresh(loadItems, showError)
+<span class="keyword">return</span> &lt;ScrollView refreshControl={&lt;LiquidRefresh {...refresh} /&gt;} /&gt;</code></pre></div>
+   <h2>Usage notes</h2>
+   <p>Import ScrollView from React Native. Supply an async loadItems and an error handler. You can also pass refreshing and onRefresh directly. Uses the platform spinner.</p><p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div></dl>
+   <footer><a href="#folding-tabs">← Folding Tabs</a><a href="#progressive-blur">Progressive Blur →</a></footer>
+   <template># @ioi/liquid-refresh
+
+A native refresh control with optional protection against duplicate refresh requests.
+
+```sh
+bun add ./ioi-liquid-refresh-0.1.0.tgz
+```
+
+```tsx
+import { LiquidRefresh, useLiquidRefresh } from &#x27;@ioi/liquid-refresh&#x27;
 
 const refresh = useLiquidRefresh(loadItems, showError)
 return &lt;ScrollView refreshControl={&lt;LiquidRefresh {...refresh} /&gt;} /&gt;
-</code></pre>
-<p>Import ScrollView from React Native. Supply an async loadItems and an error handler. You can also pass refreshing and onRefresh directly. Uses the platform spinner.</p>
-<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89</footer></article><article id="progressive-blur"><small>Interface / v0.1.0</small>
-      <h2>@ioi/progressive-blur</h2><p>A masked gradient fades a native blur at the top or bottom of a view.</p>
-<pre><code class="language-sh">bun add ./ioi-progressive-blur-0.1.0.tgz
+Import ScrollView from React Native. Supply an async loadItems and an error handler. You can also pass refreshing and onRefresh directly. Uses the platform spinner.
+
+Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</template></article><article id="progressive-blur" class="interface">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#interface">User interface</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i>Progressive Blur</h1>
+   <p class="intro">A masked gradient fades a native blur at the top or bottom of a view.</p>
+   <div class="badges"><span>Android</span><span>iOS</span><span>React Native</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/progressive-blur</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-progressive-blur-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz
+<span class="keyword">bunx</span> expo install expo-blur expo-linear-gradient @react-native-masked-view/masked-view --<span class="keyword">bun</span></code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { BlurTarget, ProgressiveBlur } <span class="keyword">from</span> <span class="string">&#x27;@ioi/progressive-blur&#x27;</span>
+
+<span class="keyword">const</span> target = useRef&lt;View&gt;(null)
+<span class="keyword">return</span> &lt;View&gt;
+  &lt;BlurTarget ref={target}&gt;&lt;Content /&gt;&lt;/BlurTarget&gt;
+  &lt;ProgressiveBlur blurTarget={target} edge=<span class="string">&quot;top&quot;</span> height={<span class="keyword">96</span>}
+    style={{ position: <span class="string">&quot;absolute&quot;</span>, top: <span class="keyword">0</span>, left: <span class="keyword">0</span>, right: <span class="keyword">0</span> }} /&gt;
+&lt;/View&gt;</code></pre></div>
+   <h2>Usage notes</h2>
+   <p>Import useRef from React and View from React Native. Render the target first and pass its ref on Android. The mask varies opacity over a fixed blur intensity. Use edge=&quot;all&quot; for uniform blur.</p><p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div><div><dt>expo-blur</dt><dd><code>~58.0.7</code></dd></div><div><dt>expo-linear-gradient</dt><dd><code>~58.0.4</code></dd></div><div><dt>@react-native-masked-view/masked-view</dt><dd><code>0.3.2</code></dd></div></dl>
+   <footer><a href="#liquid-refresh">← Liquid Refresh</a><a href="#pulse-loader">Pulse Loader →</a></footer>
+   <template># @ioi/progressive-blur
+
+A masked gradient fades a native blur at the top or bottom of a view.
+
+```sh
+bun add ./ioi-progressive-blur-0.1.0.tgz
 bunx expo install expo-blur expo-linear-gradient @react-native-masked-view/masked-view --bun
-</code></pre>
-<pre><code class="language-tsx">import { BlurTarget, ProgressiveBlur } from '@ioi/progressive-blur'
+```
+
+```tsx
+import { BlurTarget, ProgressiveBlur } from &#x27;@ioi/progressive-blur&#x27;
 
 const target = useRef&lt;View&gt;(null)
 return &lt;View&gt;
@@ -82,121 +214,302 @@ return &lt;View&gt;
   &lt;ProgressiveBlur blurTarget={target} edge=&quot;top&quot; height={96}
     style={{ position: &quot;absolute&quot;, top: 0, left: 0, right: 0 }} /&gt;
 &lt;/View&gt;
-</code></pre>
-<p>Import useRef from React and View from React Native. Render the target first and pass its ref on Android. The mask varies opacity over a fixed blur intensity. Use edge=&quot;all&quot; for uniform blur.</p>
-<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · expo-blur ~58.0.7 · expo-linear-gradient ~58.0.4 · @react-native-masked-view/masked-view 0.3.2</footer></article><article id="pulse-loader"><small>Interface / v0.1.0</small>
-      <h2>@ioi/pulse-loader</h2><p>An animated ring with a static reduced-motion state.</p>
-<pre><code class="language-sh">bun add ./ioi-pulse-loader-0.1.0.tgz
-</code></pre>
-<pre><code class="language-tsx">import { PulseLoader } from '@ioi/pulse-loader'
+Import useRef from React and View from React Native. Render the target first and pass its ref on Android. The mask varies opacity over a fixed blur intensity. Use edge=&quot;all&quot; for uniform blur.
+
+Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</template></article><article id="pulse-loader" class="interface">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#interface">User interface</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i>Pulse Loader</h1>
+   <p class="intro">An animated ring with a static reduced-motion state.</p>
+   <div class="badges"><span>Android</span><span>iOS</span><span>React Native</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/pulse-loader</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-pulse-loader-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz</code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { PulseLoader } <span class="keyword">from</span> <span class="string">&#x27;@ioi/pulse-loader&#x27;</span>
+
+&lt;PulseLoader size={<span class="keyword">56</span>} duration={<span class="keyword">950</span>} label=<span class="string">&quot;Loading orders&quot;</span> /&gt;</code></pre></div>
+   <h2>Usage notes</h2>
+   <p>Duration is in milliseconds. Set color for the dots and accent for the expanding ring.</p><p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div></dl>
+   <footer><a href="#progressive-blur">← Progressive Blur</a><a href="#voice-orb">Voice Orb →</a></footer>
+   <template># @ioi/pulse-loader
+
+An animated ring with a static reduced-motion state.
+
+```sh
+bun add ./ioi-pulse-loader-0.1.0.tgz
+```
+
+```tsx
+import { PulseLoader } from &#x27;@ioi/pulse-loader&#x27;
 
 &lt;PulseLoader size={56} duration={950} label=&quot;Loading orders&quot; /&gt;
-</code></pre>
-<p>Duration is in milliseconds. Set color for the dots and accent for the expanding ring.</p>
-<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89</footer></article><article id="voice-orb"><small>Interface / v0.1.0</small>
-      <h2>@ioi/voice-orb</h2><p>A two-layer Skia shader with a slot for your own mark.</p>
-<pre><code class="language-sh">bun add ./ioi-voice-orb-0.1.0.tgz
+Duration is in milliseconds. Set color for the dots and accent for the expanding ring.
+
+Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</template></article><article id="voice-orb" class="interface">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#interface">User interface</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i>Voice Orb</h1>
+   <p class="intro">A two-layer Skia shader with a slot for your own mark.</p>
+   <div class="badges"><span>Android</span><span>iOS</span><span>React Native</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/voice-orb</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-voice-orb-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz
+<span class="keyword">bunx</span> expo install @shopify/react-native-skia react-native-reanimated react-native-worklets --<span class="keyword">bun</span></code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { VoiceOrb } <span class="keyword">from</span> <span class="string">&#x27;@ioi/voice-orb&#x27;</span>
+
+&lt;VoiceOrb size={<span class="keyword">144</span>} active={listening} amplitude={level} /&gt;</code></pre></div>
+   <h2>Usage notes</h2>
+   <p>Supply normalized amplitude from 0 to 1. Configure Reanimated 4 and Worklets in the host app. Leave room for the glow, which spans 1.7 times the size. The component uses no microphone permission.</p><p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div><div><dt>@shopify/react-native-skia</dt><dd><code>2.14.0</code></dd></div><div><dt>react-native-reanimated</dt><dd><code>4.7.1</code></dd></div><div><dt>react-native-worklets</dt><dd><code>0.13.3</code></dd></div></dl>
+   <footer><a href="#pulse-loader">← Pulse Loader</a><a href="#nitro-google-signin">Nitro Google Sign-In →</a></footer>
+   <template># @ioi/voice-orb
+
+A two-layer Skia shader with a slot for your own mark.
+
+```sh
+bun add ./ioi-voice-orb-0.1.0.tgz
 bunx expo install @shopify/react-native-skia react-native-reanimated react-native-worklets --bun
-</code></pre>
-<pre><code class="language-tsx">import { VoiceOrb } from '@ioi/voice-orb'
+```
+
+```tsx
+import { VoiceOrb } from &#x27;@ioi/voice-orb&#x27;
 
 &lt;VoiceOrb size={144} active={listening} amplitude={level} /&gt;
-</code></pre>
-<p>Supply normalized amplitude from 0 to 1. Configure Reanimated 4 and Worklets in the host app. Leave room for the glow, which spans 1.7 times the size. The component uses no microphone permission.</p>
-<p>Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · @shopify/react-native-skia 2.14.0 · react-native-reanimated 4.7.1 · react-native-worklets 0.13.3</footer></article><article id="nitro-google-signin"><small>Native modules / v0.1.0</small>
-      <h2>@ioi/nitro-google-signin</h2><p>Sign in with Google using Credential Manager and Google Sign-In.</p>
-<pre><code class="language-sh">bun add ./ioi-nitro-google-signin-0.1.0.tgz
+Supply normalized amplitude from 0 to 1. Configure Reanimated 4 and Worklets in the host app. Leave room for the glow, which spans 1.7 times the size. The component uses no microphone permission.
+
+Targets React Native with React 19. The workspace uses Expo SDK 58. Rebuild the native app after installing new native dependencies.</template></article><article id="nitro-google-signin" class="native">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#native">Native modules</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg></i>Nitro Google Sign-In</h1>
+   <p class="intro">Sign in with Google using Credential Manager and Google Sign-In.</p>
+   <div class="badges"><span>Android</span><span>iOS 17+</span><span>Development build</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/nitro-google-signin</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-nitro-google-signin-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz
+<span class="keyword">bun</span> add react-native-nitro-modules@<span class="keyword">0</span>.<span class="keyword">37</span>.<span class="keyword">2</span></code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { signIn, signOut } <span class="keyword">from</span> <span class="string">&#x27;@ioi/nitro-google-signin&#x27;</span>
+
+<span class="keyword">const</span> result = <span class="keyword">await</span> signIn()
+<span class="keyword">if</span> (result.type === <span class="string">&quot;success&quot;</span> &amp;&amp; result.idToken) {
+  <span class="keyword">await</span> verifyOnServer(result.idToken)
+}</code></pre></div>
+   <h2>Native setup</h2>
+   <p>Register the Android package and signing certificate. Set application metadata com.ioi.google.SERVER_CLIENT_ID to the web OAuth client ID.</p><p>On iOS set GIDClientID and GIDServerClientID in Info.plist. Add the reversed iOS client ID as a URL scheme and forward incoming sign-in URLs to GIDSignIn. Handle cancellation and errors. Verify token audience on your server.</p><p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+   <p class="note">Native services have been tested with mocked bridges. Verify behavior on physical devices before shipping.</p>
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div><div><dt>react-native-nitro-modules</dt><dd><code>0.37.2</code></dd></div></dl>
+   <footer><a href="#voice-orb">← Voice Orb</a><a href="#nitro-msal">Nitro MSAL →</a></footer>
+   <template># @ioi/nitro-google-signin
+
+Sign in with Google using Credential Manager and Google Sign-In.
+
+```sh
+bun add ./ioi-nitro-google-signin-0.1.0.tgz
 bun add react-native-nitro-modules@0.37.2
-</code></pre>
-<pre><code class="language-tsx">import { signIn, signOut } from '@ioi/nitro-google-signin'
+```
+
+```tsx
+import { signIn, signOut } from &#x27;@ioi/nitro-google-signin&#x27;
 
 const result = await signIn()
 if (result.type === &quot;success&quot; &amp;&amp; result.idToken) {
   await verifyOnServer(result.idToken)
 }
-</code></pre>
-<p>Register the Android package and signing certificate. Set application metadata com.ioi.google.SERVER_CLIENT_ID to the web OAuth client ID.</p>
-<p>On iOS set GIDClientID and GIDServerClientID in Info.plist. Add the reversed iOS client ID as a URL scheme and forward incoming sign-in URLs to GIDSignIn. Handle cancellation and errors. Verify token audience on your server.</p>
-<p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-nitro-modules 0.37.2</footer></article><article id="nitro-msal"><small>Native modules / v0.1.0</small>
-      <h2>@ioi/nitro-msal</h2><p>Sign in with Microsoft using MSAL.</p>
-<pre><code class="language-sh">bun add ./ioi-nitro-msal-0.1.0.tgz
+Register the Android package and signing certificate. Set application metadata com.ioi.google.SERVER_CLIENT_ID to the web OAuth client ID.
+
+On iOS set GIDClientID and GIDServerClientID in Info.plist. Add the reversed iOS client ID as a URL scheme and forward incoming sign-in URLs to GIDSignIn. Handle cancellation and errors. Verify token audience on your server.
+
+Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</template></article><article id="nitro-msal" class="native">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#native">Native modules</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg></i>Nitro MSAL</h1>
+   <p class="intro">Sign in with Microsoft using MSAL.</p>
+   <div class="badges"><span>Android</span><span>iOS 17+</span><span>Development build</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/nitro-msal</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-nitro-msal-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz
+<span class="keyword">bun</span> add react-native-nitro-modules@<span class="keyword">0</span>.<span class="keyword">37</span>.<span class="keyword">2</span></code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { signIn, signOut } <span class="keyword">from</span> <span class="string">&#x27;@ioi/nitro-msal&#x27;</span>
+
+<span class="keyword">const</span> result = <span class="keyword">await</span> signIn()
+<span class="keyword">if</span> (result.type === <span class="string">&quot;success&quot;</span> &amp;&amp; result.idToken) {
+  <span class="keyword">await</span> verifyOnServer(result.idToken)
+}</code></pre></div>
+   <h2>Native setup</h2>
+   <p>Register the app in Microsoft Entra for User.Read and email. On Android set application metadata com.ioi.msal.CLIENT_ID, com.ioi.msal.DIRECTORY (such as organizations) and com.ioi.msal.REDIRECT_URI. Configure BrowserTabActivity with the matching package and signing hash.</p><p>On iOS set IoiMsalClientId and IoiMsalAuthority (full authority URL) in Info.plist. Register msauth.&lt;bundle-id&gt;://auth, enable MSAL keychain sharing and forward redirect URLs to MSAL. Handle cancellation and errors. Keep tokens out of logs.</p><p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+   <p class="note">Native services have been tested with mocked bridges. Verify behavior on physical devices before shipping.</p>
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div><div><dt>react-native-nitro-modules</dt><dd><code>0.37.2</code></dd></div></dl>
+   <footer><a href="#nitro-google-signin">← Nitro Google Sign-In</a><a href="#nitro-speech">Nitro Speech →</a></footer>
+   <template># @ioi/nitro-msal
+
+Sign in with Microsoft using MSAL.
+
+```sh
+bun add ./ioi-nitro-msal-0.1.0.tgz
 bun add react-native-nitro-modules@0.37.2
-</code></pre>
-<pre><code class="language-tsx">import { signIn, signOut } from '@ioi/nitro-msal'
+```
+
+```tsx
+import { signIn, signOut } from &#x27;@ioi/nitro-msal&#x27;
 
 const result = await signIn()
 if (result.type === &quot;success&quot; &amp;&amp; result.idToken) {
   await verifyOnServer(result.idToken)
 }
-</code></pre>
-<p>Register the app in Microsoft Entra for User.Read and email. On Android set application metadata com.ioi.msal.CLIENT_ID, com.ioi.msal.DIRECTORY (such as organizations) and com.ioi.msal.REDIRECT_URI. Configure BrowserTabActivity with the matching package and signing hash.</p>
-<p>On iOS set IoiMsalClientId and IoiMsalAuthority (full authority URL) in Info.plist. Register msauth.<bundle-id>://auth, enable MSAL keychain sharing and forward redirect URLs to MSAL. Handle cancellation and errors. Keep tokens out of logs.</p>
-<p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-nitro-modules 0.37.2</footer></article><article id="nitro-speech"><small>Native modules / v0.1.0</small>
-      <h2>@ioi/nitro-speech</h2><p>Record microphone audio to a temporary M4A file.</p>
-<pre><code class="language-sh">bun add ./ioi-nitro-speech-0.1.0.tgz
+Register the app in Microsoft Entra for User.Read and email. On Android set application metadata com.ioi.msal.CLIENT_ID, com.ioi.msal.DIRECTORY (such as organizations) and com.ioi.msal.REDIRECT_URI. Configure BrowserTabActivity with the matching package and signing hash.
+
+On iOS set IoiMsalClientId and IoiMsalAuthority (full authority URL) in Info.plist. Register msauth.&lt;bundle-id&gt;://auth, enable MSAL keychain sharing and forward redirect URLs to MSAL. Handle cancellation and errors. Keep tokens out of logs.
+
+Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</template></article><article id="nitro-speech" class="native">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#native">Native modules</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10a7 7 0 1 0 14 0m-7 7v5m-4 0h8"/></svg></i>Nitro Speech</h1>
+   <p class="intro">Record microphone audio to a temporary M4A file.</p>
+   <div class="badges"><span>Android</span><span>iOS 17+</span><span>Development build</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/nitro-speech</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-nitro-speech-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz
+<span class="keyword">bun</span> add react-native-nitro-modules@<span class="keyword">0</span>.<span class="keyword">37</span>.<span class="keyword">2</span></code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { start, stop, cancel } <span class="keyword">from</span> <span class="string">&#x27;@ioi/nitro-speech&#x27;</span>
+
+<span class="keyword">await</span> start()
+<span class="comment">// When the user finishes</span>
+<span class="keyword">const</span> fileUri = <span class="keyword">await</span> stop()</code></pre></div>
+   <h2>Native setup</h2>
+   <p>Set NSMicrophoneUsageDescription on iOS. Request microphone access before starting, including Android RECORD_AUDIO at runtime. Call cancel() to discard an active recording. Move or delete the returned file when finished. Transcription is outside this package.</p><p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+   <p class="note">Native services have been tested with mocked bridges. Verify behavior on physical devices before shipping.</p>
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div><div><dt>react-native-nitro-modules</dt><dd><code>0.37.2</code></dd></div></dl>
+   <footer><a href="#nitro-msal">← Nitro MSAL</a><a href="#wifi-join">Wi-Fi Join →</a></footer>
+   <template># @ioi/nitro-speech
+
+Record microphone audio to a temporary M4A file.
+
+```sh
+bun add ./ioi-nitro-speech-0.1.0.tgz
 bun add react-native-nitro-modules@0.37.2
-</code></pre>
-<pre><code class="language-tsx">import { start, stop, cancel } from '@ioi/nitro-speech'
+```
+
+```tsx
+import { start, stop, cancel } from &#x27;@ioi/nitro-speech&#x27;
 
 await start()
 // When the user finishes
 const fileUri = await stop()
-</code></pre>
-<p>Set NSMicrophoneUsageDescription on iOS. Request microphone access before starting, including Android RECORD_AUDIO at runtime. Call cancel() to discard an active recording. Move or delete the returned file when finished. Transcription is outside this package.</p>
-<p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-nitro-modules 0.37.2</footer></article><article id="wifi-join"><small>Native modules / v0.1.0</small>
-      <h2>@ioi/wifi-join</h2><p>Offer a Wi-Fi network and withdraw the app’s configuration.</p>
-<pre><code class="language-sh">bun add ./ioi-wifi-join-0.1.0.tgz
+Set NSMicrophoneUsageDescription on iOS. Request microphone access before starting, including Android RECORD_AUDIO at runtime. Call cancel() to discard an active recording. Move or delete the returned file when finished. Transcription is outside this package.
+
+Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</template></article><article id="wifi-join" class="native">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#native">Native modules</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8q10-9 20 0M5 12q7-6 14 0M8 16q4-3 8 0M12 20h.1"/></svg></i>Wi-Fi Join</h1>
+   <p class="intro">Offer a Wi-Fi network and withdraw the app’s configuration.</p>
+   <div class="badges"><span>Android 11+</span><span>iOS 17+</span><span>Development build</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/wifi-join</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-wifi-join-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz
+<span class="keyword">bun</span> add react-native-nitro-modules@<span class="keyword">0</span>.<span class="keyword">37</span>.<span class="keyword">2</span></code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { join, remove } <span class="keyword">from</span> <span class="string">&#x27;@ioi/wifi-join&#x27;</span>
+
+<span class="keyword">const</span> status = <span class="keyword">await</span> join(<span class="string">&quot;Studio&quot;</span>, passphrase)
+<span class="comment">// On disconnect or checkout</span>
+<span class="keyword">await</span> remove(<span class="string">&quot;Studio&quot;</span>)</code></pre></div>
+   <h2>Native setup</h2>
+   <p>On iOS enable Hotspot Configuration. Expect joined or cancelled. Android 11+ uses network suggestions and returns saved, pending, denied or wifiOff. A saved suggestion does not guarantee connection. Earlier Android versions return unsupported. Omit the passphrase for open networks. Use 8–63 characters for personal networks.</p><p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+   <p class="note">Native services have been tested with mocked bridges. Verify behavior on physical devices before shipping.</p>
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div><div><dt>react-native-nitro-modules</dt><dd><code>0.37.2</code></dd></div></dl>
+   <footer><a href="#nitro-speech">← Nitro Speech</a><a href="#update-gate">Update Gate →</a></footer>
+   <template># @ioi/wifi-join
+
+Offer a Wi-Fi network and withdraw the app’s configuration.
+
+```sh
+bun add ./ioi-wifi-join-0.1.0.tgz
 bun add react-native-nitro-modules@0.37.2
-</code></pre>
-<pre><code class="language-tsx">import { join, remove } from '@ioi/wifi-join'
+```
+
+```tsx
+import { join, remove } from &#x27;@ioi/wifi-join&#x27;
 
 const status = await join(&quot;Studio&quot;, passphrase)
 // On disconnect or checkout
 await remove(&quot;Studio&quot;)
-</code></pre>
-<p>On iOS enable Hotspot Configuration. Expect joined or cancelled. Android 11+ uses network suggestions and returns saved, pending, denied or wifiOff. A saved suggestion does not guarantee connection. Earlier Android versions return unsupported. Omit the passphrase for open networks. Use 8–63 characters for personal networks.</p>
-<p>Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89 · react-native-nitro-modules 0.37.2</footer></article><article id="update-gate"><small>Utilities / v0.1.0</small>
-      <h2>@ioi/update-gate</h2><p>Show a required or optional update prompt based on build numbers.</p>
-<pre><code class="language-sh">bun add ./ioi-update-gate-0.1.0.tgz
-</code></pre>
-<pre><code class="language-tsx">import { UpdateGate } from '@ioi/update-gate'
+On iOS enable Hotspot Configuration. Expect joined or cancelled. Android 11+ uses network suggestions and returns saved, pending, denied or wifiOff. A saved suggestion does not guarantee connection. Earlier Android versions return unsupported. Omit the passphrase for open networks. Use 8–63 characters for personal networks.
+
+Use React 19, React Native 0.83–0.88 with the New Architecture and a native development build. Run pod install for iOS (17+), then rebuild. Expo Go cannot load this module.</template></article><article id="update-gate" class="utilities">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#utilities">Utilities</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6m2-3v8m-3-5 3-3 3 3"/></svg></i>Update Gate</h1>
+   <p class="intro">Show a required or optional update prompt based on build numbers.</p>
+   <div class="badges"><span>Android</span><span>iOS</span><span>React Native</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/update-gate</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-update-gate-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz</code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { UpdateGate } <span class="keyword">from</span> <span class="string">&#x27;@ioi/update-gate&#x27;</span>
+
+&lt;UpdateGate current={<span class="keyword">12</span>} minimum={<span class="keyword">10</span>} latest={<span class="keyword">14</span>} onUpdate={openStore}&gt;
+  &lt;App /&gt;
+&lt;/UpdateGate&gt;</code></pre></div>
+   <h2>Usage notes</h2>
+   <p>Supply nonnegative integer builds and a store callback. Below minimum, the user must update. Between minimum and latest, Later dismisses the prompt for this build until unmount. Use updateStatus for a custom screen.</p>
+
+   <h2>Peer dependencies</h2><dl><div><dt>react</dt><dd><code>^19.0.0</code></dd></div><div><dt>react-native</dt><dd><code>&gt;=0.83 &lt;0.89</code></dd></div></dl>
+   <footer><a href="#wifi-join">← Wi-Fi Join</a><a href="#wifi-qr">Wi-Fi QR →</a></footer>
+   <template># @ioi/update-gate
+
+Show a required or optional update prompt based on build numbers.
+
+```sh
+bun add ./ioi-update-gate-0.1.0.tgz
+```
+
+```tsx
+import { UpdateGate } from &#x27;@ioi/update-gate&#x27;
 
 &lt;UpdateGate current={12} minimum={10} latest={14} onUpdate={openStore}&gt;
   &lt;App /&gt;
 &lt;/UpdateGate&gt;
-</code></pre>
-<p>Supply nonnegative integer builds and a store callback. Below minimum, the user must update. Between minimum and latest, Later dismisses the prompt for this build until unmount. Use updateStatus for a custom screen.</p>
+```
 
-      <footer>Peer dependencies<br>react ^19.0.0 · react-native &gt;=0.83 &lt;0.89</footer></article><article id="wifi-qr"><small>Utilities / v0.1.0</small>
-      <h2>@ioi/wifi-qr</h2><p>Encode and parse Wi-Fi QR payloads in TypeScript.</p>
-<pre><code class="language-sh">bun add ./ioi-wifi-qr-0.1.0.tgz
-</code></pre>
-<pre><code class="language-tsx">import { wifiQrText, parseWifiQr } from '@ioi/wifi-qr'
+Supply nonnegative integer builds and a store callback. Below minimum, the user must update. Between minimum and latest, Later dismisses the prompt for this build until unmount. Use updateStatus for a custom screen.</template></article><article id="wifi-qr" class="utilities">
+   <nav class="crumb"><a href="#packages">Packages</a><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><a href="#utilities">Utilities</a></nav>
+   <h1><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15v3h3v3m3-6h.1M15 21h.1"/></svg></i>Wi-Fi QR</h1>
+   <p class="intro">Encode and parse Wi-Fi QR payloads in TypeScript.</p>
+   <div class="badges"><span>TypeScript</span></div>
+   <div class="meta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg><code>@ioi/wifi-qr</code> v0.1.0<button class="copy" aria-label="Copy guide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   <div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg>Terminal<button class="copy" aria-label="Copy commands"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">bun</span> add ./ioi-wifi-qr-<span class="keyword">0</span>.<span class="keyword">1</span>.<span class="keyword">0</span>.tgz</code></pre></div>
+   <h2>Usage</h2><div class="snippet"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Example.tsx<button class="copy" aria-label="Copy example"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy</span></button></div><pre tabindex="0"><code><span class="keyword">import</span> { wifiQrText, parseWifiQr } <span class="keyword">from</span> <span class="string">&#x27;@ioi/wifi-qr&#x27;</span>
+
+<span class="keyword">const</span> text = wifiQrText({ ssid: <span class="string">&quot;Studio&quot;</span>, password: passphrase })
+<span class="keyword">const</span> network = parseWifiQr(text)</code></pre></div>
+   <h2>Usage notes</h2>
+   <p>Pass text to any QR renderer. The payload contains the password in plain text. Omit password for an open network. Parsing throws on unsupported security types or malformed fields. No native dependencies.</p>
+
+
+   <footer><a href="#update-gate">← Update Gate</a><a href="#home">Home →</a></footer>
+   <template># @ioi/wifi-qr
+
+Encode and parse Wi-Fi QR payloads in TypeScript.
+
+```sh
+bun add ./ioi-wifi-qr-0.1.0.tgz
+```
+
+```tsx
+import { wifiQrText, parseWifiQr } from &#x27;@ioi/wifi-qr&#x27;
 
 const text = wifiQrText({ ssid: &quot;Studio&quot;, password: passphrase })
 const network = parseWifiQr(text)
-</code></pre>
-<p>Pass text to any QR renderer. The payload contains the password in plain text. Omit password for an open network. Parsing throws on unsupported security types or malformed fields. No native dependencies.</p>
+```
 
-      </article></main></div><script>
-function highlight(){for(const a of document.links){if(a.hash===location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
-highlight();addEventListener('hashchange',highlight);
-if(navigator.clipboard)for(const pre of document.querySelectorAll('pre')){
-const b=document.createElement('button');b.textContent='Copy';
-b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.querySelector('code').textContent);b.textContent='Copied'}catch{b.textContent='Select code manually'}setTimeout(()=>b.textContent='Copy',1800)};
-pre.prepend(b)}
-</script></body></html>
+Pass text to any QR renderer. The payload contains the password in plain text. Omit password for an open network. Parsing throws on unsupported security types or malformed fields. No native dependencies.</template></article></main>
+<dialog aria-label="Search documentation"><div><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input autofocus type="search" aria-label="Search docs" placeholder="Search docs"><button aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><nav aria-label="Search results"></nav></dialog>
+</body></html>

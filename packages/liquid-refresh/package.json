@@ -1,7 +1,6 @@
 {
   "name": "@ioi/liquid-refresh",
   "version": "0.1.0",
-  "description": "React Native liquid refresh for iOS and Android",
   "main": "./dist/main.js",
   "types": "./dist/main.d.ts",
   "files": [
@@ -11,5 +10,20 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-native": ">=0.83 <0.89"
+  },
+  "description": "A native refresh control with optional protection against duplicate refresh requests.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#liquid-refresh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/liquid-refresh"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

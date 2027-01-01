@@ -9,5 +9,20 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-native": ">=0.83 <0.89"
+  },
+  "description": "Show a required or optional update prompt based on build numbers.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#update-gate",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/update-gate"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

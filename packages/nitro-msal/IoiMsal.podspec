@@ -3,7 +3,7 @@ Pod::Spec.new do |s|
   s.version = '0.1.0'
   s.summary = 'React Native nitro-msal with Nitro Modules'
   s.homepage = 'https://github.com/ElSierra/ioi'
-  s.license = { :type => 'Proprietary' }
+  s.license = { :type => 'MIT', :file => 'LICENSE' }
   s.author = 'ElSierra'
   s.source = { :git => 'https://github.com/ElSierra/ioi.git', :tag => s.version.to_s }
   s.platforms = { :ios => '17.0' }

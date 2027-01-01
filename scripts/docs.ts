@@ -1,48 +1,166 @@
-const groups = {
-  "Interface": ["animated-splash","branded-qr","folding-tabs","liquid-refresh","progressive-blur","pulse-loader","voice-orb"],
-  "Native modules": ["nitro-google-signin","nitro-msal","nitro-speech","wifi-join"],
-  "Utilities": ["update-gate","wifi-qr"]
-};
-let nav = "", content = "";
-for (const [group, names] of Object.entries(groups)) {
-  nav += `<h2>${group}</h2>`;
-  for (const name of names) {
-    const root = "packages/" + name;
-    const readme = await Bun.file(root + "/README.md").text();
-    const pkg = await Bun.file(root + "/package.json").json();
-    const peers = Object.entries(pkg.peerDependencies ?? {}).map(([p,v])=>p+" "+Bun.escapeHTML(String(v))).join(" · ");
-    nav += `<a href="#${name}">${name}</a>`;
-    content += `<article id="${name}"><small>${group} / v${pkg.version}</small>
-      <h2>@ioi/${name}</h2>${Bun.markdown.html(readme.slice(readme.indexOf("\n")))}
-      ${peers ? "<footer>Peer dependencies<br>"+peers+"</footer>" : ""}</article>`;
-  }
+import { icon, type Icon } from "./docs-icons";
+
+const groups = [
+	{
+		id: "interface",
+		label: "User interface",
+		glyph: "layers",
+		headline: "Explore UI components for iOS and Android",
+		cta: "Browse components",
+		names: [
+			"animated-splash",
+			"branded-qr",
+			"folding-tabs",
+			"liquid-refresh",
+			"progressive-blur",
+			"pulse-loader",
+			"voice-orb",
+		],
+	},
+	{
+		id: "native",
+		label: "Native modules",
+		glyph: "phone",
+		headline: "Connect to native device features",
+		cta: "Explore native modules",
+		names: ["nitro-google-signin", "nitro-msal", "nitro-speech", "wifi-join"],
+	},
+	{
+		id: "utilities",
+		label: "Utilities",
+		glyph: "code",
+		headline: "Manage app updates and Wi-Fi QR codes",
+		cta: "View utilities",
+		names: ["update-gate", "wifi-qr"],
+	},
+] as const;
+const escape = Bun.escapeHTML;
+const names = groups.flatMap((g) => [...g.names] as string[]);
+const title = (slug: string) =>
+	slug
+		.split("-")
+		.map(
+			(s) =>
+				({ qr: "QR", wifi: "Wi-Fi", msal: "MSAL", signin: "Sign-In" })[s] ??
+				s[0].toUpperCase() + s.slice(1),
+		)
+		.join(" ");
+const copy = (label: string) =>
+	`<button class="copy" aria-label="Copy ${label}">${icon("copy")}<span aria-live="polite">Copy</span></button>`;
+function code(source: string, shell = true) {
+	const highlighted = source
+		.split(
+			/(\/\/[^\n]*|"[^"\n]*"|'[^'\n]*'|\b(?:import|return|from|if|await|const|bunx?|\d+)\b)/g,
+		)
+		.map((s, i) =>
+			i % 2
+				? `<span class="${s.startsWith("//") ? "comment" : /^['"]/.test(s) ? "string" : "keyword"}">${escape(s)}</span>`
+				: escape(s),
+		)
+		.join("");
+	return `<div class="snippet"><div>${icon(shell ? "terminal" : "code")}${shell ? "Terminal" : "Example.tsx"}${copy(shell ? "commands" : "example")}</div><pre tabindex="0"><code>${highlighted}</code></pre></div>`;
 }
-await Bun.write("docs/index.html",`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@ioi · React Native package reference</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:#172339;font:16px/1.6 system-ui}
-.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:5vw;max-width:1140px;margin:auto;padding:42px 4%}
-nav{position:sticky;top:24px;max-height:93vh;overflow:auto;align-self:start}
-nav strong{font:bold 32px monospace;letter-spacing:-2px}nav h2,small{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#56627b;margin:24px 0 6px;font-weight:700}
-a{display:block;color:inherit;text-decoration:none;padding:5px 10px;border-radius:7px}a:hover,a[aria-current]{background:#dfe8ff;color:#2049b4}
-header{background:#17388b;color:white;padding:clamp(22px,4vw,48px);border-radius:22px}header small{color:#bfe6f9}
-h1,h2{letter-spacing:-.04em;line-height:1.15}h1{font-size:clamp(32px,5vw,55px);margin:14px 0}h2{font-size:26px;margin:8px 0}
-article{margin:26px 0;background:white;border:1px solid #dbe2ef;border-radius:20px;padding:clamp(18px,3vw,36px);scroll-margin-top:20px;overflow-wrap:anywhere}
-article:target{border-color:#4976ec}pre{overflow:auto;background:#111c32;color:#daf6ff;padding:19px;border-radius:12px;font-size:14px}
-footer{border-top:1px solid #dbe2ef;padding-top:16px;color:#52607b;font-size:14px}
-button{cursor:pointer;display:block;margin-left:auto;border:0;border-radius:6px;background:#263b60;color:white;font:inherit;padding:3px 10px}
-@media(max-width:760px){.layout{display:block;padding-top:16px}nav{position:static;max-height:none;margin-bottom:24px}nav a{display:inline-block;font-size:14px}nav h2{margin-top:14px}}
-@media(prefers-color-scheme:dark){body{background:#0b101b;color:#e7edff}article{background:#171f31;border-color:#33415a}small,footer,nav h2{color:#bcc9e0}}
-</style></head><body><div class="layout"><nav aria-label="Packages"><strong>@ioi</strong>${nav}</nav>
-<main><header><small>React Native / Developer reference</small><h1>13 independent packages</h1>
-Install only what your app needs. These previews are distributed as local archives. Place the chosen .tgz in your app directory before running its install command.</header>
-<p>With repository access, run <code>bun install --frozen-lockfile</code> and <code>bun run pack:all</code> to create the archives in <code>archives/</code>. Examples assume your app supplies callbacks and assets. Native bridges have mock coverage only. Test on devices before shipping.</p>
-${content}</main></div><script>
-function highlight(){for(const a of document.links){if(a.hash===location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
-highlight();addEventListener('hashchange',highlight);
-if(navigator.clipboard)for(const pre of document.querySelectorAll('pre')){
-const b=document.createElement('button');b.textContent='Copy';
-b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.querySelector('code').textContent);b.textContent='Copied'}catch{b.textContent='Select code manually'}setTimeout(()=>b.textContent='Copy',1800)};
-pre.prepend(b)}
-</script></body></html>`);
+const mark = `<a class="brand" href="#home" aria-label="ioi Docs home"><svg viewBox="0 0 49 26" width="49" height="26" fill="currentColor" aria-hidden="true"><circle cx="5" cy="4" r="3.6"/><circle cx="44" cy="4" r="3.6"/><path d="M2 10h6v15H2zm39 0h6v15h-6z"/><circle cx="24.5" cy="14" r="9" stroke="currentColor" fill="none" stroke-width="6"/></svg><i>${icon("book")}</i>Docs</a>`;
+const shortcuts = [{ id: "home", label: "Home", glyph: "home" }, ...groups]
+	.map(
+		(g) =>
+			`<a title="${g.label}" aria-label="${g.label}" href="#${g.id}">${icon(g.glyph as Icon)}</a>`,
+	)
+	.join("");
+let sidebar = "",
+	guides = "",
+	catalog = "",
+	banners = "";
+for (const g of groups) {
+	const heading = `${icon(g.glyph)}${g.label}`;
+	sidebar += `<h2><a href="#${g.id}">${heading}</a></h2>`;
+	banners += `<a class="banner ${g.id}" href="#${g.id}"><h2>${g.headline}</h2><span>${g.cta}${icon("arrow")}</span><img src="${g.id}.svg" alt=""></a>`;
+	catalog += `<section id="${g.id}"><h2>${heading}</h2><div class="list">`;
+	for (const name of g.names) {
+		const root = "packages/" + name;
+		const md = (await Bun.file(root + "/README.md").text())
+			.replaceAll("\r\n", "\n")
+			.trim();
+		const pkg = await Bun.file(root + "/package.json").json();
+		const parts = md.split("```");
+		if (
+			parts.length !== 5 ||
+			!parts[1].startsWith("sh") ||
+			!parts[3].startsWith("tsx")
+		)
+			throw Error("Unexpected guide format: " + name);
+		const summary = escape(parts[0].split("\n").slice(1).join(" ").trim());
+		const peers = Object.entries(pkg.peerDependencies ?? {})
+			.map(
+				([p, v]) =>
+					`<div><dt>${escape(p)}</dt><dd><code>${escape(String(v))}</code></dd></div>`,
+			)
+			.join("");
+		const label = title(name);
+		const i = names.indexOf(name);
+		sidebar += `<a class="item" href="#${name}">${label}</a>`;
+		catalog += `<a href="#${name}"><div><strong>${label}</strong><p>${summary}</p></div>${icon("next")}</a>`;
+		guides += `<article id="${name}" class="${g.id}">
+   <nav class="crumb"><a href="#packages">Packages</a>${icon("next")}<a href="#${g.id}">${g.label}</a></nav>
+   <h1><i>${icon(name === "nitro-speech" ? "mic" : name === "wifi-join" ? "wifi" : name.endsWith("-qr") ? "qr" : name === "update-gate" ? "update" : g.glyph)}</i>${label}</h1>
+   <p class="intro">${summary}</p>
+   <div class="badges">${name === "wifi-qr" ? "<span>TypeScript</span>" : `<span>Android${name === "wifi-join" ? " 11+" : ""}</span><span>iOS${g.id === "native" ? " 17+" : ""}</span><span>${g.id === "native" ? "Development build" : "React Native"}</span>`}</div>
+   <div class="meta">${icon("box")}<code>${pkg.name}</code> v${pkg.version}${copy("guide")}</div>
+   <h2>Installation</h2><p>Copy the <a href="#installation">package archive</a> into your app directory, then run the install command below.</p>
+   ${code(parts[1].slice(2).trim())}
+   <h2>Usage</h2>${code(parts[3].slice(3).trim(), false)}
+   <h2>${g.id === "native" ? "Native setup" : "Usage notes"}</h2>
+   ${parts[4]
+			.trim()
+			.split(/\n\n+/)
+			.map((p) => `<p>${escape(p)}</p>`)
+			.join("")}
+   ${g.id === "native" ? '<p class="note">Native services have been tested with mocked bridges. Verify behavior on physical devices before shipping.</p>' : ""}
+   ${peers ? `<h2>Peer dependencies</h2><dl>${peers}</dl>` : ""}
+   <footer><a href="#${names[i - 1] ?? "packages"}">← ${title(names[i - 1] ?? "packages")}</a><a href="#${names[i + 1] ?? "home"}">${title(names[i + 1] ?? "home")} →</a></footer>
+   <template>${escape(md)}</template></article>`;
+	}
+	catalog += "</div></section>";
+}
+
+await Bun.write(
+	"docs/index.html",
+	`<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ioi Docs</title><link rel="stylesheet" href="style.css">
+<script defer src="docs.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><button class="mobile" id="menu" aria-label="Open navigation" aria-expanded="false">${icon("menu")}</button>${mark}
+<a class="toplink" href="#packages">Packages</a><a class="toplink" href="https://github.com/ElSierra/ioi" title="Source repository">GitHub ${icon("external")}</a>
+<button class="mobile search" aria-label="Search docs">${icon("search")}</button>
+<label>${icon("theme")}<select aria-label="Theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<aside aria-label="Documentation">
+<div class="tools"><button class="search">${icon("search")}Search docs <kbd>Ctrl K</kbd></button>
+<nav aria-label="Categories">${shortcuts}</nav></div>
+<nav class="links" aria-label="Documentation pages"><h2>${icon("book")}Get started</h2>
+<a class="item" href="#home">Overview</a><a class="item" href="#installation">Installation</a><a class="item" href="#packages">All packages</a>
+${sidebar}</nav></aside>
+<button class="collapse" aria-label="Collapse navigation" aria-expanded="true">${icon("next")}</button>
+<main id="main" tabindex="-1">
+<div id="home">
+<h1>React Native packages for iOS and Android</h1>
+<p class="intro">Build your app with 13 independent UI components, native modules, and utilities.</p>
+<section class="quick"><h2>${icon("bolt")}Quick start</h2>
+${code("bun add ./ioi-pulse-loader-0.1.0.tgz")}
+<p>Start with the <a href="#installation">local archive</a>, then add <a href="#pulse-loader">Pulse Loader</a> to your app.</p></section>
+${banners}</div>
+<div id="installation"><h1>Installation</h1>
+<p class="intro">Each package ships as a separate Bun archive. These previews are not published on npm.</p>
+<h2>Get the archive</h2><p>If you have a <code>.tgz</code> file, copy it into your app directory. To build the archives yourself, clone the <a href="https://github.com/ElSierra/ioi">repository</a> and run these commands from its root.</p>
+${code("bun install --frozen-lockfile\nbun run pack:all")}
+<p>Choose a file from <code>archives/</code> and copy it into your app directory.</p>
+<h2>Install one package</h2><p>For example, add Pulse Loader from the directory that contains your app’s package.json.</p>
+${code("bun add ./ioi-pulse-loader-0.1.0.tgz")}
+<h2>Check your setup</h2><p>Install the peer dependencies in the <a href="#packages">package guide</a>. Examples assume your app supplies the callbacks and assets. Rebuild after adding native dependencies.</p>
+<p>Nitro modules require a development build. Test permissions, sign-in and device features on physical devices before release.</p></div>
+<div id="packages"><h1>All packages</h1><p class="intro">Choose a package for installation instructions, examples, and dependencies.</p>${catalog}</div>
+${guides}</main>
+<dialog aria-label="Search documentation"><div>${icon("search")}<input autofocus type="search" aria-label="Search docs" placeholder="Search docs"><button aria-label="Close search">${icon("close")}</button></div><nav aria-label="Search results"></nav></dialog>
+</body></html>`.replace(/^[ \t]+$/gm, ""),
+);

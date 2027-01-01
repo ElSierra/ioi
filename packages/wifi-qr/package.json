@@ -5,5 +5,20 @@
   "types": "./dist/main.d.ts",
   "files": [
     "dist"
-  ]
+  ],
+  "description": "Encode and parse Wi-Fi QR payloads in TypeScript.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#wifi-qr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/wifi-qr"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

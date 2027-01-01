@@ -1,7 +1,6 @@
 {
   "name": "@ioi/folding-tabs",
   "version": "0.1.0",
-  "description": "React Native folding tabs for iOS and Android",
   "main": "./dist/main.js",
   "types": "./dist/main.d.ts",
   "files": [
@@ -11,5 +10,20 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-native": ">=0.83 <0.89"
+  },
+  "description": "A controlled tab selection with a folding pill and an accessible expand button.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#folding-tabs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/folding-tabs"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

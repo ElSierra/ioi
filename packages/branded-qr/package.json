@@ -1,7 +1,6 @@
 {
   "name": "@ioi/branded-qr",
   "version": "0.1.0",
-  "description": "React Native branded qr for iOS and Android",
   "main": "./dist/main.js",
   "types": "./dist/main.d.ts",
   "files": [
@@ -15,5 +14,20 @@
   },
   "dependencies": {
     "qrcode-generator": "^2.0.4"
+  },
+  "description": "Rounded SVG QR codes with UTF-8 support and optional center artwork.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#branded-qr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/branded-qr"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

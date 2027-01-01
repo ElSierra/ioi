@@ -15,5 +15,20 @@
     "react": "^19.0.0",
     "react-native": ">=0.83 <0.89",
     "react-native-nitro-modules": "0.37.2"
+  },
+  "description": "Sign in with Google using Credential Manager and Google Sign-In.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#nitro-google-signin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/nitro-google-signin"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

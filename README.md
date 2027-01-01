@@ -34,4 +34,8 @@ The test script builds all packages before running React tests with mocked nativ
 
 ## Release checks
 
-Verify on Android and iOS with reduced motion enabled and disabled. Check blur over scrolling content, shader rendering and frame rate, splash handoff on cold launch, folding with large text, refresh gestures, loader lifecycle and QR scanning. Confirm npm scope ownership and choose a distribution license before publishing.
+Verify on Android and iOS with reduced motion enabled and disabled. Check blur over scrolling content, shader rendering and frame rate, splash handoff on cold launch, folding with large text, refresh gestures, loader lifecycle and QR scanning. Confirm npm scope ownership before publishing.
+
+## License
+
+[MIT](LICENSE)

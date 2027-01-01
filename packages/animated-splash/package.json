@@ -1,7 +1,6 @@
 {
   "name": "@ioi/animated-splash",
   "version": "0.1.0",
-  "description": "React Native animated splash for iOS and Android",
   "main": "./dist/main.js",
   "types": "./dist/main.d.ts",
   "files": [
@@ -12,5 +11,20 @@
     "react": "^19.0.0",
     "react-native": ">=0.83 <0.89",
     "lottie-react-native": "~7.5.0"
+  },
+  "description": "A Lottie overlay that waits for the app and intro animation to finish.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#animated-splash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/animated-splash"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

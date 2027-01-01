@@ -1,7 +1,6 @@
 {
   "name": "@ioi/pulse-loader",
   "version": "0.1.0",
-  "description": "React Native pulse loader for iOS and Android",
   "main": "./dist/main.js",
   "types": "./dist/main.d.ts",
   "files": [
@@ -11,5 +10,20 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-native": ">=0.83 <0.89"
+  },
+  "description": "An animated ring with a static reduced-motion state.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#pulse-loader",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/pulse-loader"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

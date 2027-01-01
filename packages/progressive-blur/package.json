@@ -1,7 +1,6 @@
 {
   "name": "@ioi/progressive-blur",
   "version": "0.1.0",
-  "description": "React Native progressive blur for iOS and Android",
   "main": "./dist/main.js",
   "types": "./dist/main.d.ts",
   "files": [
@@ -14,5 +13,20 @@
     "expo-blur": "~58.0.7",
     "expo-linear-gradient": "~58.0.4",
     "@react-native-masked-view/masked-view": "0.3.2"
+  },
+  "description": "A masked gradient fades a native blur at the top or bottom of a view.",
+  "license": "MIT",
+  "author": "ElSierra",
+  "homepage": "https://elsierra.github.io/ioi/#progressive-blur",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElSierra/ioi.git",
+    "directory": "packages/progressive-blur"
+  },
+  "bugs": {
+    "url": "https://github.com/ElSierra/ioi/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
